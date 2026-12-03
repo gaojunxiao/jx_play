@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { NButton, NConfigProvider, NDatePicker, NInput, NInputNumber, NSelect, darkTheme } from "naive-ui";
 
+import OverviewParticles from "./OverviewParticles.vue";
 import { example, importSnapshot, parseClosedTrades } from "./local-data.js";
 
 const sections = [
@@ -561,6 +562,7 @@ onUnmounted(() => {
           </div>
           <template v-if="active === 'overview'">
             <section class="welcome">
+              <OverviewParticles />
               <div>
                 <p class="eyebrow">历史交易 / TRADE OVERVIEW</p>
                 <h2>交易表现总览</h2>

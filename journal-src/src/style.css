@@ -253,12 +253,20 @@ main {
   padding: 28px 36px 18px;
 }
 .welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #101f30, #0c1b2b);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 22px;
 }
+.welcome > div { position: relative; }
 .welcome .eyebrow,
 .page-intro .eyebrow {
   margin: 0 0 10px;
