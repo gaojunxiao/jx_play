@@ -88,3 +88,41 @@
   document.addEventListener('visibilitychange', updatePlayback);
   reducedMotion.addEventListener('change', updatePlayback);
 })();
+
+(() => {
+  const art = document.querySelector('.art');
+  const layers = art.querySelectorAll('.art-layer');
+  const allowsMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const depths = [5, 12, 23];
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+
+  function paint() {
+    frame = 0;
+    layers.forEach((layer, index) => {
+      layer.style.setProperty('--layer-x', x * depths[index] + 'px');
+      layer.style.setProperty('--layer-y', y * depths[index] + 'px');
+    });
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function reset() {
+    x = 0;
+    y = 0;
+    schedule();
+  }
+
+  art.addEventListener('pointermove', event => {
+    if (!allowsMotion.matches || event.pointerType === 'touch') return;
+    const { left, top, width, height } = art.getBoundingClientRect();
+    x = (event.clientX - left) / width - 0.5;
+    y = (event.clientY - top) / height - 0.5;
+    schedule();
+  });
+  art.addEventListener('pointerleave', reset);
+  allowsMotion.addEventListener('change', reset);
+})();
