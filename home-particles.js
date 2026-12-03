@@ -1,13 +1,8 @@
-<script setup>
-import { onMounted, onUnmounted, ref } from 'vue';
-
-const canvas = ref(null);
-let dispose;
-
-onMounted(() => {
-  const surface = canvas.value;
+(() => {
+  "use strict";
+  const surface = document.querySelector(".art canvas");
   const context = surface.getContext('2d');
-  if (!context) return;
+  if (!context || !("ResizeObserver" in window)) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const particles = Array.from({ length: 38 }, (_, index) => ({
@@ -29,14 +24,14 @@ onMounted(() => {
     const points = particles.map(({ angle, radius, size }, index) => {
       const rotation = angle + seconds * (0.09 + (index % 3) * 0.018);
       return {
-        x: width * 0.56 + Math.cos(rotation) * radius * scale * 1.44,
-        y: height * 0.51 + Math.sin(rotation) * radius * scale * 0.65,
+        x: width * 0.63 + Math.cos(rotation) * radius * scale * 1.44,
+        y: height * 0.43 + Math.sin(rotation) * radius * scale * 0.65,
         size,
       };
     });
 
     const reach = scale * 0.38;
-    context.strokeStyle = '#70dac5';
+    context.strokeStyle = '#c4d3ff';
     context.lineWidth = 0.65;
     for (let i = 0; i < points.length; i++) {
       const current = points[i];
@@ -52,7 +47,7 @@ onMounted(() => {
       }
     }
     for (const [index, point] of points.entries()) {
-      context.fillStyle = index % 4 === 0 ? '#90b8f1' : '#80e9c9';
+      context.fillStyle = index % 4 === 0 ? '#c4d3ff' : '#dbfba2';
       context.globalAlpha = point.size === 2 ? 0.87 : 0.46;
       context.beginPath();
       context.arc(point.x, point.y, point.size, 0, Math.PI * 2);
@@ -92,32 +87,4 @@ onMounted(() => {
   observer.observe(surface);
   document.addEventListener('visibilitychange', updatePlayback);
   reducedMotion.addEventListener('change', updatePlayback);
-  dispose = () => {
-    observer.disconnect();
-    cancelAnimationFrame(frame);
-    document.removeEventListener('visibilitychange', updatePlayback);
-    reducedMotion.removeEventListener('change', updatePlayback);
-  };
-});
-
-onUnmounted(() => dispose?.());
-</script>
-
-<template>
-  <canvas ref="canvas" class="overview-particles" aria-hidden="true"></canvas>
-</template>
-
-<style scoped>
-.overview-particles {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: min(48%, 400px);
-  height: 100%;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 58% 54%, #19464399, transparent 68%);
-  mask-image: linear-gradient(90deg, transparent, black 25%, black 92%, transparent);
-}
-@media (max-width: 680px) {
-  .overview-particles { width: 62%; opacity: 0.45; }
-}
-</style>
+})();
