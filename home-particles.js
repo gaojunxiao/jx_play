@@ -78,7 +78,7 @@
     const { width: nextWidth, height: nextHeight } = entry.contentRect;
     width = nextWidth;
     height = nextHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2, 3000 / Math.max(width, height, 1));
     surface.width = Math.round(width * ratio);
     surface.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -91,6 +91,7 @@
 
 (() => {
   const art = document.querySelector('.art');
+  const hero = art.closest(".hero");
   const layers = art.querySelectorAll('.art-layer');
   const allowsMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let frame = 0;
@@ -116,13 +117,13 @@
     schedule();
   }
 
-  art.addEventListener('pointermove', event => {
+  hero.addEventListener('pointermove', event => {
     if (!allowsMotion.matches || event.pointerType === 'touch') return;
     const { left, top, width, height } = art.getBoundingClientRect();
     x = (event.clientX - left) / width - 0.5;
     y = (event.clientY - top) / height - 0.5;
     schedule();
   });
-  art.addEventListener('pointerleave', reset);
+  hero.addEventListener('pointerleave', reset);
   allowsMotion.addEventListener('change', reset);
 })();

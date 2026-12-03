@@ -4,66 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="我的一角，留给近况、项目和随笔的个人主页。">
-  <meta name="theme-color" content="#11101e">
+  <meta name="theme-color" content="#0b0b15">
   <title>我的一角</title>
-  <link rel="stylesheet" href="./home.css">
-  <script defer src="./home-particles.js"></script>
+  <link rel="stylesheet" href="./home.css?v=wide">
+  <script defer src="./home-particles.js?v=wide"></script>
 </head>
 <body id="top">
-  <div class="wrap">
-    <header class="site-header">
+  <header class="site-header">
+    <div class="wrap header-inner">
       <a class="brand" href="#top"><span aria-hidden="true"></span> 我的一角</a>
       <nav aria-label="站点导航">
-        <a href="#now">近况</a>
         <a href="#projects">项目</a>
+        <a href="#now">近况</a>
         <a href="#notes">随笔</a>
         <a class="nav-journal" href="journal/">交易日志</a>
       </nav>
-    </header>
-    <main>
-      <div class="hero">
-        <div class="intro">
-          <h1>我的<span>一角</span></h1>
-          <p>在网上留一个自己的角落，放些近况、作品和随手写下的念头。</p>
-          <div class="actions">
-            <a class="button" href="#projects">看看项目</a>
-            <a class="secondary" href="#now">最近在做什么</a>
-          </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="art" aria-hidden="true">
+        <div class="art-layer nebula" data-depth="10"></div>
+        <div class="speed-lines"></div>
+        <div class="art-layer sky" data-depth="32">
+          <div class="orbit orbit-wide"></div><div class="moon"></div><div class="orbit"></div>
         </div>
-        <figure class="artwork">
-          <div class="art" aria-hidden="true">
-            <div class="frame">
-              <div class="scene">
-                <div class="art-layer nebula" data-depth="3"></div>
-                <div class="speed-lines"></div>
-                <div class="art-layer sky" data-depth="8"><div class="moon"></div><div class="orbit"></div></div>
-                <canvas></canvas>
-                <div class="art-layer landscape" data-depth="13"></div>
-                <div class="art-layer foreground" data-depth="24">
-                  <div class="signal"><i></i><i></i><i></i><i></i></div>
-                  <div class="spark spark-large"></div><div class="spark spark-small"></div>
-                </div>
-              </div>
-            </div>
+        <canvas></canvas>
+        <div class="art-layer foreground" data-depth="54">
+          <div class="spark spark-large"></div><div class="spark spark-small"></div>
+        </div>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="wrap intro">
+        <h1 id="title">我的<span>一角</span></h1>
+        <p>在网上留一个自己的角落，放些近况、作品和随手写下的念头。</p>
+        <a class="button" href="#projects">浏览项目</a>
+      </div>
+      <div class="wrap hero-credit">
+        <span>星云 <a href="https://esawebb.org/images/weic2205a/">NASA, ESA, CSA, and STScI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+        <span>月面 <a href="https://science.nasa.gov/resource/moon-mosaic/">NASA 科学可视化工作室</a> · 裁切与调色</span>
+      </div>
+    </section>
+    <section id="projects" class="projects wrap">
+      <h2>项目</h2>
+      <div class="feature">
+        <div class="feature-copy">
+          <h3>Gate Ledger</h3>
+          <p>交易日志与复盘工作台。查看累计收益，按日期和交易对整理平仓记录，记录每笔交易的入场模型和退出原因。</p>
+          <a class="button" href="journal/">打开交易工作台</a>
+        </div>
+        <div class="feature-visual" role="img" aria-label="示例收益图，六笔交易累计净收益 39.10 USDT">
+          <div class="preview-top"><span>累计净收益</span><span>示例数据</span></div>
+          <strong>+39.10 <small>USDT</small></strong>
+          <div class="chart" aria-hidden="true">
+            <div class="plot"></div><div class="plot-fill"></div>
           </div>
-          <figcaption>
-            星空 <a href="https://esawebb.org/images/weic2205a/">NASA, ESA, CSA, and STScI</a>
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-            <span>·</span> 月面 <a href="https://science.nasa.gov/resource/moon-mosaic/">NASA 科学可视化工作室</a>
-            <span>（裁切、调色）</span>
-          </figcaption>
-        </figure>
+          <div class="chart-range" aria-hidden="true"><span>11.13</span><span>11.18</span></div>
+        </div>
       </div>
-      <div class="sections">
-        <section id="projects">
-          <h2>项目</h2>
-          <a class="project-link" href="journal/"><strong>Gate Ledger</strong><span>交易日志与复盘工作台</span></a>
-        </section>
-        <section id="now"><h2>近况</h2><p>从搭起这个小站开始。这里留给最近在学、在做和在留意的事。</p></section>
-        <section id="notes"><h2>随笔</h2><p>留几页空白，等一个值得记下的想法。</p></section>
+      <div class="project-extra">
+        <div><h3>我的一角</h3><p>一个持续更新的个人站点。首屏用星云、月面和粒子组成可交互的分层场景，页面和素材由 GitHub Pages 提供。</p></div>
+        <a href="#top">回到首页场景</a>
       </div>
-    </main>
-    <footer><span>我的一角</span><a href="#top">回到顶部</a></footer>
-  </div>
+    </section>
+    <div class="wrap notebook">
+      <section id="now">
+        <h2>近况</h2>
+        <ol class="updates">
+          <li><h3>重做了主页首屏</h3><p>星云延伸到了整屏。用鼠标经过画面时，背景、月面和前景以不同幅度移动。导航可以直接跳到项目、近况和随笔。</p></li>
+          <li><h3>找回旧版交易工作台</h3><p>从旧版 Vue 分享包恢复了收益曲线、挑战计划和复盘页面。支持导入历史 JSON 或直接粘贴平仓记录。</p></li>
+          <li><h3>把个人站点搬到 GitHub Pages</h3><p>主页、图片和前端代码放在同一个仓库里，交易工作台通过独立地址打开。</p></li>
+        </ol>
+      </section>
+      <section id="notes">
+        <h2>随笔</h2>
+        <div class="entries">
+          <details>
+            <summary><h3>复盘一笔交易，该记什么？</h3><span>交易复盘</span></summary>
+            <div class="entry-body">
+              <p>一笔交易的结果用盈亏记录，过程则需要回答三个问题：依据什么进场、什么情况算判断失效、实际为什么离场。即使两笔交易最后都盈利，它们的执行过程也可能完全不同。</p>
+              <p>补录时可以从退出原因开始。把「按原计划止盈」「条件失效退出」「临时提前离场」分开写。有足够样本后，再按相同的入场模型分组，看哪些偏差经常出现。</p>
+            </div>
+          </details>
+          <details>
+            <summary><h3>一张平面图如何做出景深</h3><span>网页动效</span></summary>
+            <div class="entry-body">
+              <p>可以把画面拆成三层：几乎不动的远景、跟随视角稍微偏移的主体，以及移动幅度最大的近景。鼠标横向移动时，物体之间的相对位置发生变化，视觉上就有了远近。</p>
+              <p>这个主页的远景是韦布星云，月面在中间，亮点在最前面。标题独立排版，因此无论图层怎样移动，阅读位置都很稳定。开启减少动态效果时，所有图层停在同一个构图里。</p>
+            </div>
+          </details>
+          <details>
+            <summary><h3>关掉 API 以后，日志还能怎么用</h3><span>项目笔记</span></summary>
+            <div class="entry-body">
+              <p>日志最基础的用途是保存交易事实。当同步停下来，已有的平仓记录仍然可以按日期、交易对和方向整理，也可以把退出原因和执行备注接着补齐。</p>
+              <p>完整快照和复盘报告承担不同用途。快照适合下次打开时恢复记录和备注，Markdown 报告适合阅读与讨论。实际使用时可以先导入历史数据，补完一轮标注，再各导出一份。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>我的一角</span><a href="#top">回到顶部</a></footer>
 </body>
 </html>
