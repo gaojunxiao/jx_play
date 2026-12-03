@@ -23,14 +23,14 @@ nav a:hover, footer a:hover, nav .nav-journal { color: var(--lime); }
 .hero { position: relative; isolation: isolate; display: grid; align-content: end; min-height: 48rem; min-height: max(44rem, 94svh); overflow: hidden; background: #191429; }
 .art, .hero-shade { position: absolute; inset: 0; }
 .art { z-index: -2; background: #1c1832; }
-.art-layer { position: absolute; inset: 0; transform: translate(var(--layer-x, 0), var(--layer-y, 0)); pointer-events: none; }
+.art-layer { position: absolute; inset: 0; pointer-events: none; }
 .nebula { inset: -5%; background: linear-gradient(130deg,#2118431f,#23123b30), url('./art/cosmic-cliffs.webp') 63% 49% / cover no-repeat; }
 .hero-shade { z-index: -1; pointer-events: none; background: linear-gradient(90deg,#0b0b15f5 0%,#0b0b15d9 23%,#0b0b1570 49%,transparent 74%), linear-gradient(0deg,var(--bg) 0%,#0b0b15bd 10%,transparent 40%); }
 .speed-lines { position: absolute; inset: -20%; background: repeating-conic-gradient(from 9deg at 69% 43%, transparent 0 13deg, #e8dfff62 13.15deg 13.38deg, transparent 13.6deg 17deg); mask-image: radial-gradient(ellipse at 69% 42%, transparent 10%, #000 51%, transparent 78%); opacity: .53; }
-.moon { position: absolute; right: 12%; top: 15%; width: clamp(18rem, 33vw, 45rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg,#fff1cc,#c4a1d8 72%,#7a4f95), url('./art/moon.webp') center / 109% no-repeat; background-blend-mode: multiply; box-shadow: inset -20px -10px 70px #230d486b, 0 0 90px #c4a0ff47; }
+.moon { position: absolute; right: 12%; top: 15%; width: clamp(18rem, 33vw, 45rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg,#fff1cc,#c4a1d8 72%,#7a4f95), url('./art/moon.webp') center / 109% no-repeat; background-blend-mode: multiply; box-shadow: inset -20px -10px 70px #230d486b, 0 0 38px #c4a0ff47; }
 .orbit { position: absolute; top: 25%; right: 5%; width: 48%; height: 39%; border: 1px solid #eee0ffa8; border-right-color: #e5d0fa35; border-radius: 50%; transform: rotate(-23deg); }
 .orbit-wide { top: 18%; right: -1%; width: 61%; height: 48%; opacity: .42; }
-.art canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .8; }
+.art canvas { position: absolute; inset: 12% 7% auto auto; width: min(60%, 70rem); height: 65%; pointer-events: none; opacity: .8; }
 .spark { position: absolute; width: clamp(1.5rem, 4vw, 5rem); aspect-ratio: 1; clip-path: polygon(50% 0,58% 41%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 41%); background: #fff0c9; }
 .spark-large { top: 24%; right: 46%; }
 .spark-small { right: 9%; bottom: 32%; width: clamp(1rem, 2.3vw, 3rem); background: var(--lime); }
@@ -76,8 +76,11 @@ footer { border-top: 1px solid var(--line); }
   .feature, .notebook { grid-template-columns: 1fr; }
   .feature-visual { margin-inline: 1rem; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero:hover [data-depth] { will-change: transform; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .art-layer { transform: none; }
+  [data-depth] { transform: none !important; }
 }
 
 .project-extra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .7rem 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }

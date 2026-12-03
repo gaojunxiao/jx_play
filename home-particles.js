@@ -4,7 +4,6 @@
   const context = surface.getContext('2d');
   if (!context || !("ResizeObserver" in window)) return;
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const particles = Array.from({ length: 38 }, (_, index) => ({
     angle: index * 2.399963,
     radius: 0.18 + 0.76 * Math.sqrt((index + 0.5) / 38),
@@ -12,24 +11,14 @@
   }));
   let width = 0;
   let height = 0;
-  let frame = 0;
-  let elapsed = 0;
-  let lastFrame;
-  // Keep decorative motion under five seconds, then leave the pattern in place.
-  const duration = 4600;
-
-  function draw(seconds) {
+  function draw() {
     context.clearRect(0, 0, width, height);
-    const scale = Math.min(width * 0.48, height * 0.81);
-    const points = particles.map(({ angle, radius, size }, index) => {
-      const rotation = angle + seconds * (0.09 + (index % 3) * 0.018);
-      return {
-        x: width * 0.63 + Math.cos(rotation) * radius * scale * 1.44,
-        y: height * 0.43 + Math.sin(rotation) * radius * scale * 0.65,
-        size,
-      };
-    });
-
+    const points = particles.map(({ angle, radius, size }) => ({
+      x: width * (0.5 + Math.cos(angle) * radius * 0.46),
+      y: height * (0.5 + Math.sin(angle) * radius * 0.42),
+      size,
+    }));
+    const scale = Math.min(width, height);
     const reach = scale * 0.38;
     context.strokeStyle = '#c4d3ff';
     context.lineWidth = 0.65;
@@ -56,74 +45,51 @@
     context.globalAlpha = 1;
   }
 
-  function animate(timestamp) {
-    elapsed = Math.min(duration, elapsed + (lastFrame === undefined ? 0 : timestamp - lastFrame));
-    lastFrame = timestamp;
-    draw(elapsed / 1000);
-    frame = elapsed < duration ? requestAnimationFrame(animate) : 0;
-  }
-
-  function updatePlayback() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    lastFrame = undefined;
-    if (!width || !height) return;
-    draw(reducedMotion.matches ? 0 : elapsed / 1000);
-    if (!document.hidden && !reducedMotion.matches && elapsed < duration) {
-      frame = requestAnimationFrame(animate);
-    }
-  }
-
   const observer = new ResizeObserver(([entry]) => {
     const { width: nextWidth, height: nextHeight } = entry.contentRect;
     width = nextWidth;
     height = nextHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2, 3000 / Math.max(width, height, 1));
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5, 1200 / Math.max(width, height, 1));
     surface.width = Math.round(width * ratio);
     surface.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    updatePlayback();
+    if (width && height) draw();
   });
   observer.observe(surface);
-  document.addEventListener('visibilitychange', updatePlayback);
-  reducedMotion.addEventListener('change', updatePlayback);
 })();
 
 (() => {
   const art = document.querySelector('.art');
   const hero = art.closest(".hero");
-  const layers = art.querySelectorAll('.art-layer');
+  const layers = [...art.querySelectorAll('[data-depth]')].map(element => ({
+    element, depth: Number(element.dataset.depth),
+  }));
   const allowsMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let frame = 0;
-  let x = 0;
-  let y = 0;
+  let pointer = null;
 
   function paint() {
     frame = 0;
-    layers.forEach(layer => {
-      const depth = Number(layer.dataset.depth);
-      layer.style.setProperty('--layer-x', x * depth + 'px');
-      layer.style.setProperty('--layer-y', y * depth + 'px');
-    });
-  }
-
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(paint);
+    const { left, top, width, height } = hero.getBoundingClientRect();
+    const x = pointer && width ? (pointer.x - left) / width - 0.5 : 0;
+    const y = pointer && height ? (pointer.y - top) / height - 0.5 : 0;
+    for (const { element, depth } of layers) {
+      element.style.transform = `translate3d(${x * depth}px, ${y * depth}px, 0)`;
+    }
   }
 
   function reset() {
-    x = 0;
-    y = 0;
-    schedule();
+    cancelAnimationFrame(frame);
+    frame = 0;
+    pointer = null;
+    for (const { element } of layers) element.style.removeProperty('transform');
   }
 
   hero.addEventListener('pointermove', event => {
     if (!allowsMotion.matches || event.pointerType === 'touch') return;
-    const { left, top, width, height } = art.getBoundingClientRect();
-    x = (event.clientX - left) / width - 0.5;
-    y = (event.clientY - top) / height - 0.5;
-    schedule();
-  });
+    pointer = { x: event.clientX, y: event.clientY };
+    if (!frame) frame = requestAnimationFrame(paint);
+  }, { passive: true });
   hero.addEventListener('pointerleave', reset);
   allowsMotion.addEventListener('change', reset);
 })();
