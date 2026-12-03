@@ -30,20 +30,29 @@
             <a class="secondary" href="#now">最近在做什么</a>
           </div>
         </div>
-        <div class="art" aria-hidden="true">
-          <div class="frame">
-            <div class="scene">
-              <div class="speed-lines"></div>
-              <div class="art-layer sky"><div class="sun"></div><div class="orbit"></div></div>
-              <canvas></canvas>
-              <div class="art-layer landscape"></div>
-              <div class="art-layer foreground">
-                <div class="signal"><i></i><i></i><i></i><i></i></div>
-                <div class="spark spark-large"></div><div class="spark spark-small"></div>
+        <figure class="artwork">
+          <div class="art" aria-hidden="true">
+            <div class="frame">
+              <div class="scene">
+                <div class="art-layer nebula" data-depth="3"></div>
+                <div class="speed-lines"></div>
+                <div class="art-layer sky" data-depth="8"><div class="moon"></div><div class="orbit"></div></div>
+                <canvas></canvas>
+                <div class="art-layer landscape" data-depth="13"></div>
+                <div class="art-layer foreground" data-depth="24">
+                  <div class="signal"><i></i><i></i><i></i><i></i></div>
+                  <div class="spark spark-large"></div><div class="spark spark-small"></div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+          <figcaption>
+            星空 <a href="https://esawebb.org/images/weic2205a/">NASA, ESA, CSA, and STScI</a>
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            <span>·</span> 月面 <a href="https://science.nasa.gov/resource/moon-mosaic/">NASA 科学可视化工作室</a>
+            <span>（裁切、调色）</span>
+          </figcaption>
+        </figure>
       </div>
       <div class="sections">
         <section id="projects">

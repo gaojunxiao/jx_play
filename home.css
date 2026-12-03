@@ -30,13 +30,17 @@ h1 span { display: block; color: var(--lime); }
 .button { display: inline-block; background: var(--lime); color: #191729; padding: .6rem 1.1rem; text-decoration: none; font-weight: 800; box-shadow: 4px 4px var(--violet); }
 .button:hover { background: #f0ffc6; }
 .secondary { color: var(--dim); }
-.art { position: relative; aspect-ratio: 1.24; perspective: 850px; }
+.artwork { min-width: 0; margin: 0; }
+.art { position: relative; aspect-ratio: 1.24; }
+figcaption { margin-top: 1.2rem; color: var(--dim); font-size: .8rem; }
+figcaption a { color: var(--paper); }
 .frame { position: absolute; inset: 0; padding: .55rem; border: 2px solid var(--frame-ink); background: var(--paper); box-shadow: .65rem .65rem 0 #7257bc; transform: rotate(-2deg); }
 .scene { position: relative; overflow: hidden; isolation: isolate; height: 100%; border: 3px solid var(--frame-ink); background: radial-gradient(ellipse at 67% 46%, #aa8bff, #5b3ab2 56%, #2b1e64 100%); }
 .scene::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle, #201938 1px, transparent 1.3px) 0 0 / 5px 5px; opacity: .23; mask-image: linear-gradient(130deg,#000,transparent 40%,transparent 72%,#000); }
+.nebula { inset: -6%; opacity: .83; background: linear-gradient(140deg,#2620651c,#47197155), url("./art/cosmic-cliffs.webp") 46% 45% / cover no-repeat; }
 .speed-lines { position: absolute; inset: -30%; background: repeating-conic-gradient(from 14deg at 59% 48%, transparent 0 11deg, #e5daff75 11.2deg 11.55deg, transparent 12deg 17deg); mask-image: radial-gradient(ellipse, transparent 20%, #000 66%); }
 .art-layer { position: absolute; inset: 0; pointer-events: none; transform: translate(var(--layer-x, 0), var(--layer-y, 0)); }
-.sun { position: absolute; width: 40%; aspect-ratio: 1; top: 13%; right: 12%; border: 3px solid var(--frame-ink); border-radius: 50%; background: repeating-linear-gradient(162deg, transparent 0 13px, #be862b45 14px 16px), linear-gradient(145deg,#fff2a7 4%,#f9cb63 71%,#e89061 100%); box-shadow: 8px 9px #2c205a80; }
+.moon { position: absolute; width: 40%; aspect-ratio: 1; top: 13%; right: 12%; border: 3px solid var(--frame-ink); border-radius: 50%; background: linear-gradient(145deg,#fff5cb,#e9b679 72%,#b06d77), url("./art/moon.webp") center / 109% no-repeat; background-blend-mode: multiply; box-shadow: 8px 9px #2c205a80; }
 .orbit { position: absolute; top: 24%; right: 4%; width: 61%; height: 26%; border: 2px solid #f2defa; border-left-color: transparent; border-radius: 50%; transform: rotate(-24deg); }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .72; }
 .landscape { inset: auto -5% -5%; height: 54%; background: #1e163f; clip-path: polygon(0 51%,15% 30%,27% 59%,43% 17%,59% 65%,71% 25%,100% 59%,100% 100%,0 100%); }

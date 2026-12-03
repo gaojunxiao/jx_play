@@ -93,16 +93,16 @@
   const art = document.querySelector('.art');
   const layers = art.querySelectorAll('.art-layer');
   const allowsMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const depths = [5, 12, 23];
   let frame = 0;
   let x = 0;
   let y = 0;
 
   function paint() {
     frame = 0;
-    layers.forEach((layer, index) => {
-      layer.style.setProperty('--layer-x', x * depths[index] + 'px');
-      layer.style.setProperty('--layer-y', y * depths[index] + 'px');
+    layers.forEach(layer => {
+      const depth = Number(layer.dataset.depth);
+      layer.style.setProperty('--layer-x', x * depth + 'px');
+      layer.style.setProperty('--layer-y', y * depth + 'px');
     });
   }
 
