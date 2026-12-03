@@ -56,7 +56,7 @@ function normalized(raw) {
 }
 
 function fromText(text) {
-  const blocks = text.split(/(?=^\s*合约名称\s*[：:])/m).filter(block => block.trim());
+  const blocks = text.trim().split(/\r?\n(?=[ \t]*合约名称[ \t]*[：:])/).filter(block => block.trim());
   if (!blocks.length) throw new Error('请粘贴合约平仓记录');
   return normalized({ trades: blocks.map(block => {
     const fields = new Map();
