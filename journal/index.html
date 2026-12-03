@@ -1,34 +1,15 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Gate 交易日志</title>
-<style>
-:root{color-scheme:dark;--bg:#11172a;--panel:#1a2339;--line:#3a4864;--ink:#f4f2ff;--muted:#bdc7dd;--accent:#d9fb98}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}main{width:min(70rem,calc(100% - 2rem));margin:2rem auto 4rem}header{margin:2rem 0}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;margin:.5rem 0}h2,p{margin:.25rem 0 1rem}p,a,small{color:var(--muted)}button,input,select,textarea{font:inherit}button,select,input[type=search],textarea{border:1px solid var(--line);background:var(--panel);color:inherit;padding:.5rem .75rem;border-radius:.4rem}button{cursor:pointer}button:hover,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button[aria-pressed=true]{background:var(--accent);color:#172419;border-color:var(--accent)}.controls{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:1rem 0}[hidden]{display:none!important}.panel{background:var(--panel);padding:clamp(1rem,3vw,1.6rem);border-radius:.7rem;border:1px solid var(--line);margin-bottom:1rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin-bottom:1rem}.metric{padding:.8rem;border-left:2px solid var(--accent)}.metric strong{display:block;font-size:1.55rem;font-variant-numeric:tabular-nums}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.up{color:var(--accent)}.down{color:#ffb5b9}textarea{display:block;width:100%;min-height:7rem;margin:.5rem 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-</style>
-<script defer src="journal.js"></script>
-</head>
-<body><main>
-<a href="../">返回我的一角</a>
-<header><h1>Gate 交易日志</h1><p>查看合约平仓和现货成交，整理交易复盘。Gate API 已停用，导入内容仅保留在当前页面，刷新前可导出备份。</p></header>
-<section class="panel" aria-label="数据管理">
-<div class="controls"><button id="example" type="button">载入示例</button><label for="file">导入 JSON</label><input id="file" type="file" accept=".json,application/json"></div>
-<details><summary>JSON 格式</summary><p>下载示例 JSON 可查看完整字段。也可粘贴旧日志里的合约平仓文本，保留「合约名称」「方向」「已实现盈亏」「平仓时间」各行。</p></details>
-<label for="paste">粘贴合约平仓记录</label><textarea id="paste" placeholder="合约名称：BTC/USDT"></textarea><button id="import" type="button">导入文本</button>
-<p id="status" role="status"></p>
-</section>
-<nav aria-label="交易日志视图" class="controls">
-<button type="button" data-view="trades" aria-pressed="true">交易流水</button>
-<button type="button" data-view="vault" aria-pressed="false">利润金库</button>
-<button type="button" data-view="review" aria-pressed="false">交易复盘</button>
-</nav>
-<section class="panel" aria-labelledby="heading">
-<h2 id="heading">交易流水</h2>
-<div id="filters" class="controls"><label for="search">交易对</label><input id="search" type="search" placeholder="例如 BTC"><label for="direction">方向</label><select id="direction"><option value="">全部</option><option>多</option><option>空</option></select></div>
-<div id="content"></div>
-<div class="controls"><button type="button" id="json">导出 JSON</button><button type="button" id="markdown">导出复盘 Markdown</button></div>
-</section>
-</main></body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111d" />
+    <meta name="robots" content="noindex" />
+    <title>Gate Ledger · 交易工作台</title>
+    <script type="module" crossorigin src="./assets/index-u0PV53ov.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-se0uO9ta.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
